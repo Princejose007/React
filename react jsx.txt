@@ -1,0 +1,27 @@
+what is jsx react
+JSX, or JavaScript XML, is a syntax extension that allows you to write HTML-like markup directly within a JavaScript file. It is a key feature of the React library and is used to describe what the user interface should look like. 
+JSX is not required to write React applications, but it simplifies development by combining the rendering logic (JavaScript) and the markup (UI) into the same file, in the form of reusable components. 
+How JSX works behind the scenes
+Browsers cannot read JSX directly. Instead, a tool called a transpiler (like Babel) converts the JSX code into regular JavaScript function calls during the build process. 
+For example, the following JSX:
+javascript
+const element = <h1>Hello, world!</h1>;
+Use code with caution.
+
+is converted by Babel into this JavaScript:
+javascript
+const element = React.createElement('h1', null, 'Hello, world!');
+Use code with caution.
+
+This is a standard JavaScript object that React can understand and use to create and update the Document Object Model (DOM). 
+Key features and rules of JSX
+Embed JavaScript: You can embed any valid JavaScript expression inside JSX by wrapping it in curly braces {}. This is how you can render dynamic data, variables, or function calls within your markup.
+Attributes: In JSX, many HTML attributes are written in camelCase. For instance, class becomes className and tabindex becomes tabIndex, because class and for are reserved keywords in JavaScript.
+Single root element: A React component can only return a single top-level element. If you need to return multiple elements, you must wrap them in a parent tag like a <div> or use a React fragment (<></>).
+Close all tags: All tags in JSX must be explicitly closed. Self-closing tags like <img> must be written as <img />.
+Preventing injection attacks: JSX automatically escapes any embedded values before rendering them, which helps prevent cross-site scripting (XSS) attacks. 
+Advantages of using JSX
+Readability: It provides a more intuitive and readable way to visualize the UI structure, especially for those familiar with HTML.
+Better debugging: JSX allows React to provide more useful and descriptive error messages and warnings.
+Improved development experience: By putting the rendering logic and markup together, JSX makes components more cohesive and easier to manage.
+Performance optimizations: Compilers like Babel can perform optimizations during the transpilation process, leading to more efficient code.
